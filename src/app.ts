@@ -66,7 +66,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       return (
         ['index.html', 'calendarw.html', 'booking-process-test.html', 'chat-test.html', 'chat-widget.css', 'chat-widget.js', 'privacy.html', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'testcam.html', 'CNAME', 'guide/things-to-do-padenghe-sul-garda/index.html'].includes(normalized) ||
         normalized.startsWith('imgs/Foto/') ||
-        normalized === 'imgs/flowers.jpg' || normalized === 'cro.js'
+        normalized === 'imgs/flowers.jpg' || normalized === 'cro.js' || normalized === 'consent.js'
       );
     },
     setHeaders(response, filePath) {
