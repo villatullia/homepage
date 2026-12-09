@@ -160,7 +160,7 @@ export function transitionBooking(
   );
 }
 
-export function acquireDateHold(db: Database, booking: BookingRow, hours: number): void {
+export function acquireDateHold(db: Database, booking: BookingRow): void {
   const timestamp = nowIso();
   db.prepare(`
     UPDATE date_blocks SET released_at = ?, release_reason = 'superseded', updated_at = ?
@@ -169,7 +169,7 @@ export function acquireDateHold(db: Database, booking: BookingRow, hours: number
   db.prepare(`
     INSERT INTO date_blocks
       (id, property_id, booking_id, check_in, check_out, kind, expires_at, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, 'HOLD', ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, 'HOLD', NULL, ?, ?)
     ON CONFLICT(booking_id) DO UPDATE SET
       property_id = excluded.property_id,
       check_in = excluded.check_in,
@@ -185,7 +185,6 @@ export function acquireDateHold(db: Database, booking: BookingRow, hours: number
     booking.id,
     booking.check_in,
     booking.check_out,
-    addHoursEpoch(hours),
     timestamp,
     timestamp,
   );

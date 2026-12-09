@@ -70,7 +70,7 @@ export async function sendAgreement(
 
   await assertPartnerAvailability(config, booking);
 
-  withImmediateTransaction(db, () => acquireDateHold(db, booking, config.SIGNING_HOLD_HOURS));
+  withImmediateTransaction(db, () => acquireDateHold(db, booking));
   let result: { documentId: string };
   try {
     result = await provider.send({ agreement, booking, guest });

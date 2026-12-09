@@ -282,28 +282,3 @@ export function updateDraftBooking(db: Database, bookingId: string, raw: Booking
     return db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId) as unknown as BookingRow;
   });
 }
-
-export function releaseExpiredHolds(db: Database): number {
-  return withImmediateTransaction(db, () => {
-    const expired = db.prepare(`
-      SELECT b.id, b.status FROM bookings b JOIN date_blocks d ON d.booking_id = b.id
-      WHERE d.released_at IS NULL AND d.kind = 'HOLD' AND d.expires_at <= unixepoch()
-        AND b.status IN ('AWAITING_OWNER_SIGNATURE','AWAITING_GUEST_SIGNATURE','AGREEMENT_SIGNED','AWAITING_PAYMENT','PAYMENT_PROCESSING','PAYMENT_FAILED')
-    `).all() as Array<{ id: string; status: string }>;
-    const timestamp = nowIso();
-    for (const row of expired) {
-      db.prepare("UPDATE bookings SET status = 'EXPIRED', version = version + 1, updated_at = ? WHERE id = ?").run(timestamp, row.id);
-      db.prepare(`UPDATE date_blocks SET released_at = ?, release_reason = 'hold_expired', updated_at = ? WHERE booking_id = ?`).run(
-        timestamp,
-        timestamp,
-        row.id,
-      );
-      db.prepare(`
-        INSERT INTO booking_events
-          (id, booking_id, actor_type, event_type, from_status, to_status, details_json, created_at)
-        VALUES (?, ?, 'SYSTEM', 'HOLD_EXPIRED', ?, 'EXPIRED', '{}', ?)
-      `).run(randomUUID(), row.id, row.status, timestamp);
-    }
-    return expired.length;
-  });
-}

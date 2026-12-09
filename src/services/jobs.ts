@@ -1,5 +1,4 @@
 import type { Database } from '../db.js';
-import { releaseExpiredHolds } from './booking.js';
 import type { AppConfig } from '../config.js';
 import type { EmailService } from './email.js';
 import { nowIso } from '../lib/format.js';
@@ -7,8 +6,7 @@ import type { PaymentProvider } from './payment.js';
 import { createPaymentRequest } from './payment.js';
 import type { AgreementRow, PaymentRow } from '../types.js';
 
-export async function runDueJobs(db: Database, config: AppConfig, email: EmailService, paymentProvider?: PaymentProvider): Promise<{ expired: number; completed: number }> {
-  const expired = releaseExpiredHolds(db);
+export async function runDueJobs(db: Database, config: AppConfig, email: EmailService, paymentProvider?: PaymentProvider): Promise<{ completed: number }> {
   const jobs = db.prepare(`
     SELECT * FROM scheduled_jobs WHERE status IN ('PENDING','FAILED') AND run_at <= unixepoch() AND attempts < 5
     ORDER BY run_at LIMIT 20
@@ -50,5 +48,5 @@ export async function runDueJobs(db: Database, config: AppConfig, email: EmailSe
       );
     }
   }
-  return { expired, completed };
+  return { completed };
 }

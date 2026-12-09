@@ -35,7 +35,7 @@ The application permits only explicit state transitions:
 
 Failure, cancellation, expiry, and refund transitions are guarded separately. Invalid jumps—such as creating payment before both signatures—raise an error.
 
-The following states block dates: `AWAITING_OWNER_SIGNATURE`, `AWAITING_GUEST_SIGNATURE`, `AGREEMENT_SIGNED`, `AWAITING_PAYMENT`, `PAYMENT_PROCESSING`, `PAYMENT_FAILED`, and `CONFIRMED`. Pre-signature blocks are holds with a configurable expiry. `AGREEMENT_DRAFT`, `EXPIRED`, `CANCELLED`, and `REFUNDED` do not block dates.
+Sending the agreement reserves the dates throughout signing and payment. The hold has no automatic expiry. Confirming the booking keeps the dates reserved, and cancelling the booking releases them. `AGREEMENT_DRAFT`, `EXPIRED`, `CANCELLED`, and `REFUNDED` do not block dates.
 
 SQLite triggers reject overlapping active holds or confirmed bookings even if application validation is bypassed.
 
@@ -170,7 +170,7 @@ Configure the `production` GitHub environment with `DEPLOY_HOST`, `DEPLOY_USER`,
 - Replace all owner, property, sender, and legal-address placeholders.
 - Have the agreement, cancellation language, tourist-tax treatment, privacy notice, retention policy, and required signature level reviewed for the actual Italian rental arrangement.
 - Confirm the SMTP sender can deliver to external recipients.
-- Test owner-first sequential signing, webhook delivery, signed PDF download, Stripe test success/failure/refund events, hold expiry, cancellation, backups, and restoration.
+- Test owner-first sequential signing, webhook delivery, signed PDF download, Stripe test success/failure/refund events, date holds through confirmation or cancellation, backups, and restoration.
 - Never commit `.env`, `.env.production`, databases, generated agreements, email previews, backups, or `deploy/secrets`.
 
 ## Main implementation locations

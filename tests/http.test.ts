@@ -129,7 +129,7 @@ describe('public HTTP surface', () => {
   it('exports active date blocks as a private iCal feed without guest data', async () => {
     const context = createTestContext();
     const { booking } = createBooking(context.db, context.config, validBooking());
-    acquireDateHold(context.db, booking, 72);
+    acquireDateHold(context.db, booking);
     const app = await buildApp({ config: context.config, db: context.db, logger: false });
     cleanup.push(async () => {
       await app.close();
@@ -209,7 +209,7 @@ describe('public HTTP surface', () => {
     }), { status: 200 })));
     const context = createTestContext();
     const { booking } = createBooking(context.db, context.config, validBooking());
-    acquireDateHold(context.db, booking, 72);
+    acquireDateHold(context.db, booking);
     const app = await buildApp({ config: context.config, db: context.db, logger: false });
     cleanup.push(async () => {
       await app.close();

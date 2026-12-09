@@ -20,7 +20,6 @@ const schema = z.object({
   PROPERTY_LEGAL_NAME: z.string().min(1).default('Villa Tullia'),
   PROPERTY_ADDRESS: z.string().min(1).default("Via placeholder, Padenghe sul Garda, Italy"),
   DEFAULT_CURRENCY: z.string().length(3).default('EUR'),
-  SIGNING_HOLD_HOURS: z.coerce.number().int().min(1).max(720).default(72),
   CALENDAR_AVAILABILITY_URL: z.string().url().default('https://villa-calendar-sync.lankaswellproject.workers.dev/availability.json'),
   ICAL_FEED_TOKEN: z.string().default(''),
   SIGNING_PROVIDER: z.enum(['mock', 'documenso']).default('mock'),
