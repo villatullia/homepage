@@ -252,12 +252,15 @@ export function mountVillaFacts() {
     const rowLift = ease((beat - items.length + 0.14) / 0.36);
     // Narrow screens skip the five-column row. Fade to the final ring instead.
     const orbit = geometry.compact ? 1 : ease((beat - items.length - 0.1) / 0.78);
-    const ringReveal = ease((beat - items.length) / 0.45);
+    const ringReveal = ease((beat - items.length + 0.2) / 0.45);
     const buttonReveal = ease((beat - items.length - 0.31) / 0.5);
     items.forEach((item, index) => {
       const elapsed = beat - index;
-      const appear = ease((elapsed + 0.12) / 0.34);
-      const settle = geometry.compact ? Number(elapsed >= 0.88) : ease((elapsed - 0.51) / 0.49);
+      // On phones, move the outgoing fact up as the next one rises into view.
+      // The fades share one interval so stopping mid-swipe never blanks the stage.
+      const appear = geometry.compact ? ease((elapsed + 0.3) / 0.3) : ease((elapsed + 0.12) / 0.34);
+      const leave = geometry.compact ? ease((elapsed - 0.7) / 0.3) : 0;
+      const settle = geometry.compact ? Number(elapsed >= 1) : ease((elapsed - 0.51) / 0.49);
       const remaining = 1 - settle;
       const slot = geometry.slots[index];
       const openingScale = slot.scale * (0.87 + appear * 0.13);
@@ -266,10 +269,9 @@ export function mountVillaFacts() {
       const x = slot.x * remaining + orbit * (slot.x + geometry.radiusX * orbitX) * settle;
       const rowY = -geometry.height * 0.15 * rowLift;
       const finalY = slot.y + geometry.height * 0.05 + geometry.radiusY * orbitY;
-      const y = slot.y * remaining + (rowY * (1 - orbit) + finalY * orbit) * settle;
-      const opacity = geometry.compact
-        ? Math.max(ringReveal, appear * (1 - ease((elapsed - 0.56) / 0.32)))
-        : appear;
+      const shift = geometry.compact ? (1 - appear - leave) * geometry.height * 0.24 : 0;
+      const y = (slot.y + shift) * remaining + (rowY * (1 - orbit) + finalY * orbit) * settle;
+      const opacity = geometry.compact ? (settle ? ringReveal : appear * (1 - leave)) : appear;
       item.style.opacity = opacity.toFixed(3);
       item.style.transform = 'translate3d(' + x.toFixed(2) + 'px, ' +
         y.toFixed(2) + 'px, 0) scale(' + size.toFixed(4) + ')';

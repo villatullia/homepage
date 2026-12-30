@@ -1,7 +1,13 @@
 // The booking site supplies consent-aware analytics and the chat widget.
-const booking = document.querySelector('.hero-booking-link');
-if (booking) {
-  const slot = booking.parentElement;
+const heroLink = document.querySelector('.hero-booking-link');
+if (heroLink) {
+  // Keep the viewport link outside the clipped hero and its stacking context.
+  // Leave the original in the React tree for layout and the no-script fallback.
+  const slot = heroLink.parentElement;
+  const booking = heroLink.cloneNode(true);
+  booking.classList.add('booking-dock');
+  document.body.append(booking);
+  document.body.classList.add('has-booking-dock');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let dx, dy, distance, frame, lastProgress;
 
@@ -23,9 +29,7 @@ if (booking) {
   }
 
   function measure() {
-    // Keep the original grid row in place while the same link becomes fixed.
-    document.body.classList.add('has-booking-dock');
-    const box = slot.getBoundingClientRect();
+    const box = heroLink.getBoundingClientRect();
     dx = box.left + box.width / 2 - booking.offsetLeft - booking.offsetWidth / 2;
     dy = box.top + scrollY - booking.offsetTop;
     distance = Math.min(innerHeight * 0.57, 540);
@@ -34,7 +38,7 @@ if (booking) {
   }
 
   const sizes = new ResizeObserver(measure);
-  sizes.observe(slot);
+  sizes.observe(heroLink);
   sizes.observe(slot.closest('section'));
   sizes.observe(booking);
   addEventListener('resize', measure);
@@ -46,10 +50,91 @@ if (booking) {
   measure();
 }
 
+// Sticky positioning holds each scene. Drive the transitions with the actual
+// scroll position, including on phones without CSS view timelines.
+function mountMobileScenes() {
+  const phone = matchMedia('(max-width: 47.99rem)');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = [];
+  let frame = 0;
+  const ramp = value => {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  };
+
+  function draw() {
+    frame = 0;
+    for (const scene of scenes) {
+      const { section, stage } = scene;
+      const distance = section.offsetHeight - stage.offsetHeight;
+      scene.next = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / Math.max(1, distance)));
+    }
+    for (const scene of scenes) {
+      const { stage, next, kind } = scene;
+      if (scene.last === next) continue;
+      scene.last = next;
+      const set = (name, value) => stage.style.setProperty(name, value.toFixed(4));
+      set('--scene', next);
+      if (kind === 'day') {
+        // Hold the captions between wipes and leave the last one fully visible.
+        const midday = ramp((next - 0.19) / 0.22);
+        const evening = ramp((next - 0.58) / 0.22);
+        set('--midday', midday);
+        set('--evening', evening);
+        set('--caption-1', 1 - ramp((midday - 0.06) / 0.36));
+        set('--caption-2', ramp((midday - 0.56) / 0.42) * (1 - ramp((evening - 0.06) / 0.36)));
+        set('--caption-3', ramp((evening - 0.56) / 0.42));
+      } else if (kind === 'reviews') {
+        for (let i = 0; i < 3; i++) set('--review-' + (i + 1), ramp((next - i * 0.28) / 0.22));
+      } else {
+        set('--reveal', ramp(next / 0.65));
+      }
+    }
+  }
+
+  function schedule() {
+    if (scenes.length && !frame) frame = requestAnimationFrame(draw);
+  }
+  const sizes = new ResizeObserver(schedule);
+  function add(section, stage, kind) {
+    if (!stage) return;
+    section.dataset.pin = kind;
+    scenes.push({ section, stage, kind });
+    sizes.observe(section);
+    sizes.observe(stage);
+  }
+  function configure() {
+    sizes.disconnect();
+    for (const { section } of scenes) delete section.dataset.pin;
+    scenes.length = 0;
+    if (reduced.matches) return;
+    if (phone.matches || portrait.matches) {
+      add(document.querySelector('#day'), document.querySelector('#day .build-stage'), 'day');
+    }
+    if (phone.matches) {
+      for (const section of document.querySelectorAll('#story, #dining, #wellness, #lake')) {
+        add(section, section.firstElementChild, 'feature');
+      }
+      for (const title of document.querySelectorAll('#top > div > .drift')) {
+        add(title.parentElement, title, 'title');
+      }
+      add(document.querySelector('#reviews'), document.querySelector('.villa-reviews-stage'), 'reviews');
+    }
+    draw();
+  }
+  for (const query of [phone, portrait, reduced]) query.addEventListener('change', configure);
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('pageshow', schedule);
+  addEventListener('resize', schedule);
+  configure();
+}
+mountMobileScenes();
+
 document.addEventListener('click', event => {
   const target = event.target.closest('a, button');
   if (!target) return;
-  const placement = target.closest('.hero-booking') ? 'hero'
+  const placement = target.closest('.hero-booking, .booking-dock') ? 'hero'
     : target.closest('header, [role="dialog"] nav') ? 'navigation'
     : target.closest('footer') ? 'footer'
     : target.closest('#contact') ? 'contact_section' : 'page';
