@@ -1326,9 +1326,6 @@ html:has(.villa-photo-dialog[open]) { overflow: hidden; }
   #house > div { gap: 1rem; }
   #house h3.title-l { display: none; }
   #house > div > p { padding-right: 4vw; letter-spacing: 0.025em; }
-  #house > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #house > ul li { padding: 0.8rem; }
-  #house > ul .font-display { font-size: 1.1rem; line-height: 1.2; }
   .villa-rooms-carousel { padding-bottom: 1rem; }
   .villa-rooms-controls:not([hidden]) { margin-top: 0.5rem; }
 

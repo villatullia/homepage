@@ -66,13 +66,14 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       return (
         ['index.html', 'calendarw.html', 'booking-process-test.html', 'chat-test.html', 'chat-widget.css', 'chat-widget.js', 'privacy.html', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'testcam.html', 'CNAME', 'guide/things-to-do-padenghe-sul-garda/index.html'].includes(normalized) ||
         normalized === 'index2.html' || normalized === 'styles.css' ||
+        normalized === 'assets/booking.css' ||
         /^assets\/(?:[\w-]+\.(?:js|svg)|fonts\/[\w-]+\.woff2|photos\/[\w-]+\.webp|video\/[\w-]+\.mp4)$/.test(normalized) ||
         normalized.startsWith('imgs/Foto/') ||
         normalized === 'imgs/flowers.jpg' || normalized === 'cro.js' || normalized === 'consent.js'
       );
     },
     setHeaders(response, filePath) {
-      if (filePath.endsWith('.html') || filePath.endsWith('styles.css') || /[\\/]assets[\\/].+\.js$/.test(filePath)) response.header('Cache-Control', 'no-cache');
+      if (filePath.endsWith('.html') || filePath.endsWith('styles.css') || filePath.endsWith('booking.css') || /[\\/]assets[\\/].+\.js$/.test(filePath)) response.header('Cache-Control', 'no-cache');
       else response.header('Cache-Control', 'public, max-age=604800, immutable');
     },
   });

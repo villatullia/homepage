@@ -41,6 +41,8 @@ describe('public HTTP surface', () => {
     expect(preview.body).toContain('<base href="/index2.html">');
     expect(preview.body).toContain('content="noindex, nofollow"');
     expect(preview.body).toContain('id="villa-facts"');
+    expect(preview.body).toContain('id="villa-rooms-track"');
+    expect(preview.body).not.toContain('Up to eight in four bedrooms');
     const reload = await app.inject({ method: 'GET', url: '/index2.html/?mobile=1' });
     expect(reload.headers.location).toBe('/index2.html?mobile=1');
     expect(home.body).not.toContain('id="villa-facts"');
@@ -63,6 +65,10 @@ describe('public HTTP surface', () => {
     expect(german.body).toContain('hreflang="it" href="https://villatullia.it/it/"');
     const englishAvailability = await app.inject({ method: 'GET', url: '/calendarw.html' });
     expect(englishAvailability.statusCode).toBe(200);
+    expect(englishAvailability.body).toContain('href="/assets/booking.css"');
+    const bookingStyles = await app.inject({ method: 'GET', url: '/assets/booking.css' });
+    expect(bookingStyles.statusCode).toBe(200);
+    expect(bookingStyles.headers['content-type']).toContain('text/css');
     expect(englishAvailability.body).toContain('This is the week you chose.');
     expect(englishAvailability.body).toContain('For the entire villa');
     expect(englishAvailability.body).toContain('No mandatory charges on arrival');
