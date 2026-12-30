@@ -36,6 +36,18 @@ describe('public HTTP surface', () => {
     const home = await app.inject({ method: 'GET', url: '/' });
     expect(home.statusCode).toBe(200);
     expect(home.body).toContain('data-villa-chat-open');
+    const preview = await app.inject({ method: 'GET', url: '/index2.html' });
+    expect(preview.statusCode).toBe(200);
+    expect(preview.body).toContain('<base href="/index2.html">');
+    expect(preview.body).toContain('content="noindex, nofollow"');
+    expect(preview.body).toContain('id="villa-facts"');
+    const reload = await app.inject({ method: 'GET', url: '/index2.html/?mobile=1' });
+    expect(reload.headers.location).toBe('/index2.html?mobile=1');
+    expect(home.body).not.toContain('id="villa-facts"');
+    for (const url of ['/styles.css', '/assets/guest-details.js', '/assets/photos/veranda3.webp',
+      '/assets/fonts/muse-regular.woff2', '/imgs/Foto/sunrise.jpg']) {
+      expect((await app.inject({ method: 'GET', url })).statusCode, url).toBe(200);
+    }
     expect(home.body).toContain('/chat-widget.js?v=20261023-invite');
     expect((await app.inject({ method: 'GET', url: '/chat-widget.js' })).statusCode).toBe(200);
     expect((await app.inject({ method: 'GET', url: '/chat-widget.css' })).statusCode).toBe(200);

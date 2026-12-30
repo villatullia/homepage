@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280"
+     color="#424950" fill="currentColor" role="img" aria-labelledby="tullia-flower-title tullia-flower-description">
+  <title id="tullia-flower-title">Villa Tullia olive rosette</title>
+  <desc id="tullia-flower-description">Six curved olive sprigs and six seeds circle a small flower.</desc>
+  <defs>
+    <g id="tullia-olive-sprig">
+      <path id="tullia-stem" pathLength="1" d="M0 -37 C12 -57 17 -83 4 -107"
+            fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path id="tullia-leaf-5"
+            d="M4 -105 C-6 -112 -10 -123 -9 -131 C2 -128 11 -117 4 -105Z"/>
+      <path id="tullia-leaf-4"
+            d="M11 -80 C22 -84 32 -96 31 -106 C21 -102 12 -92 11 -80Z"/>
+      <path id="tullia-leaf-3"
+            d="M11 -76 C-2 -78 -12 -88 -15 -98 C-2 -97 9 -87 11 -76Z"/>
+      <path id="tullia-leaf-2"
+            d="M9 -59 C21 -60 30 -69 32 -80 C20 -77 11 -68 9 -59Z"/>
+      <path id="tullia-leaf-1"
+            d="M6 -51 C-6 -53 -16 -62 -18 -72 C-7 -70 4 -61 6 -51Z"/>
+    </g>
+    <path id="tullia-olive-seed" d="M0 -101 C5 -97 5 -91 0 -86 C-5 -91 -5 -97 0 -101Z"/>
+    <path id="tullia-flower-petal" d="M0 -7 C-7 -14 -7 -24 0 -29 C7 -24 7 -14 0 -7Z"/>
+  </defs>
+  <g transform="translate(140 140)">
+    <use href="#tullia-olive-sprig"/>
+    <use href="#tullia-olive-sprig" transform="rotate(60)"/>
+    <use href="#tullia-olive-sprig" transform="rotate(120)"/>
+    <use href="#tullia-olive-sprig" transform="rotate(180)"/>
+    <use href="#tullia-olive-sprig" transform="rotate(240)"/>
+    <use href="#tullia-olive-sprig" transform="rotate(300)"/>
+    <use href="#tullia-olive-seed" transform="rotate(30)"/>
+    <use href="#tullia-olive-seed" transform="rotate(90)"/>
+    <use href="#tullia-olive-seed" transform="rotate(150)"/>
+    <use href="#tullia-olive-seed" transform="rotate(210)"/>
+    <use href="#tullia-olive-seed" transform="rotate(270)"/>
+    <use href="#tullia-olive-seed" transform="rotate(330)"/>
+    <use href="#tullia-flower-petal"/>
+    <use href="#tullia-flower-petal" transform="rotate(60)"/>
+    <use href="#tullia-flower-petal" transform="rotate(120)"/>
+    <use href="#tullia-flower-petal" transform="rotate(180)"/>
+    <use href="#tullia-flower-petal" transform="rotate(240)"/>
+    <use href="#tullia-flower-petal" transform="rotate(300)"/>
+    <circle r="3"/>
+  </g>
+</svg>

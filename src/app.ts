@@ -65,16 +65,23 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       const normalized = pathName.replace(/^[/\\]+/, '').replace(/\\/g, '/');
       return (
         ['index.html', 'calendarw.html', 'booking-process-test.html', 'chat-test.html', 'chat-widget.css', 'chat-widget.js', 'privacy.html', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'testcam.html', 'CNAME', 'guide/things-to-do-padenghe-sul-garda/index.html'].includes(normalized) ||
+        normalized === 'index2.html' || normalized === 'styles.css' ||
+        /^assets\/(?:[\w-]+\.(?:js|svg)|fonts\/[\w-]+\.woff2|photos\/[\w-]+\.webp|video\/[\w-]+\.mp4)$/.test(normalized) ||
         normalized.startsWith('imgs/Foto/') ||
         normalized === 'imgs/flowers.jpg' || normalized === 'cro.js' || normalized === 'consent.js'
       );
     },
     setHeaders(response, filePath) {
-      if (filePath.endsWith('.html')) response.header('Cache-Control', 'no-cache');
+      if (filePath.endsWith('.html') || filePath.endsWith('styles.css') || /[\\/]assets[\\/].+\.js$/.test(filePath)) response.header('Cache-Control', 'no-cache');
       else response.header('Cache-Control', 'public, max-age=604800, immutable');
     },
   });
   app.get('/', async (_request, reply) => reply.sendFile('index.html'));
+  // The preview router can append a slash when following a section link.
+  app.get('/index2.html/', async (request, reply) => {
+    const search = new URL(request.url, 'http://localhost').search;
+    return reply.redirect('/index2.html' + search);
+  });
   app.get('/guide/things-to-do-padenghe-sul-garda', async (_request, reply) => reply.redirect('/guide/things-to-do-padenghe-sul-garda/'));
   app.get('/guide/things-to-do-padenghe-sul-garda/', async (_request, reply) => reply.sendFile('guide/things-to-do-padenghe-sul-garda/index.html'));
   const localizedRoute = (url: string, file: 'index.html' | 'calendarw.html' | 'privacy.html', locale: PublicLocale) => {
