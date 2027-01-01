@@ -1,6 +1,16 @@
 // The booking site supplies consent-aware analytics and the chat widget.
-const heroLink = document.querySelector('.hero-booking-link');
-if (heroLink) {
+import whatsapp from './faWhatsapp-BqV3myyi.js';
+
+const heroLink = document.querySelector('.hero-booking .hero-booking-link');
+const actions = document.querySelector('.booking-actions');
+if (heroLink && actions) {
+  actions.querySelector('path').setAttribute('d', whatsapp.svgPathData);
+  actions.append(heroLink.cloneNode(true));
+  // Keep the original in the hero and show separate links only after it scrolls past.
+  new IntersectionObserver(([entry]) => {
+    actions.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0;
+  }).observe(heroLink);
+} else if (heroLink) {
   // Keep the viewport link outside the clipped hero and its stacking context.
   // Leave the original in the React tree for layout and the no-script fallback.
   const slot = heroLink.parentElement;

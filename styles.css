@@ -167,16 +167,38 @@ body > .booking-dock {
   right: calc(var(--corner-space) + env(safe-area-inset-right, 0px));
   bottom: var(--corner-bottom);
   z-index: 39;
+}
+body > a.booking-dock {
   background-color: rgba(37, 48, 52, var(--dock));
+}
+body > .booking-actions:not([hidden]) {
+  display: flex;
+  gap: 0.5rem;
+}
+.booking-actions .hero-booking-link {
+  --dock: 1;
+  background-color: #253034;
+  transition: none;
+}
+.booking-actions .booking-whatsapp {
+  width: 2.75rem;
+  padding: 0;
+}
+@media (max-width: 20rem) {
+  body:has(.booking-actions) .villa-consent-settings,
+  .booking-actions .hero-booking-link:not(.booking-whatsapp) {
+    padding-inline: 0.6rem;
+  }
 }
 body:has(.cover) > .booking-dock { visibility: hidden; }
 
 @media (max-width: 47.99rem) {
-  body.has-booking-dock .villa-consent-panel {
+  body.has-booking-dock .villa-consent-panel,
+  body:has(.booking-actions) .villa-consent-panel {
     bottom: calc(var(--corner-bottom) + 3.5rem);
     max-height: calc(100dvh - var(--corner-bottom) - 8rem);
   }
-  body:has(.villa-consent-panel:not([hidden])) > .booking-dock {
+  body:has(.villa-consent-panel:not([hidden])) > a.booking-dock {
     transform: none !important;
     background-color: #253034;
   }
@@ -234,6 +256,33 @@ body footer { padding-bottom: calc(var(--corner-bottom) + 4rem); }
   font-size: 0.8rem;
   line-height: 1.4;
   text-wrap: balance;
+}
+
+.hero-weekly-price {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+}
+
+.hero-booking .villa-review-ratings {
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+}
+.hero-booking .villa-review-ratings span + span {
+  border-left: 1px solid rgb(255 255 255 / 65%);
+  padding-left: 0.6rem;
+  line-height: 1.1;
+}
+.villa-review-ratings a,
+.hero-booking .villa-review-ratings:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-home-preview] #top > section:has(> .hero-video) {
+  min-height: max(33rem, calc(clamp(4rem, 15vw, 20rem) * 0.9 + 28rem));
 }
 
 @media (min-width: 80rem) and (max-height: 45rem) {
@@ -348,6 +397,24 @@ body footer { padding-bottom: calc(var(--corner-bottom) + 4rem); }
   line-height: 1.27;
   cursor: pointer;
 }
+
+[data-home-preview] .villa-facts-list {
+  font-size: clamp(1.05rem, 2.55vw, 1.9rem);
+}
+
+@media (max-width: 23rem) {
+  [data-home-preview] .villa-facts-list { font-size: 1rem; }
+  [data-home-preview] [data-facts-motion] .villa-facts-list span { min-width: 5rem; }
+}
+
+[data-home-preview] .villa-facts-button {
+  background: white;
+  color: #253034;
+}
+
+[data-home-preview] .villa-facts-button::before { background: #253034; }
+[data-home-preview] .villa-facts-button:hover { color: white; }
+[data-home-preview] .villa-facts-button:focus-visible { outline-color: white; }
 
 .villa-facts-button:focus-visible {
   outline: 2px solid currentColor;
@@ -501,6 +568,58 @@ body footer { padding-bottom: calc(var(--corner-bottom) + 4rem); }
   --villa-flower-x: max(5rem, 19%);
   --villa-flower-y: 64%;
 }
+
+#top > #luxury.villa-final-booking {
+  --villa-flower-x: 4%;
+  --villa-flower-y: 82%;
+  --villa-flower-opacity: 0.045;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 4rem);
+  padding: clamp(5rem, 10svh, 8rem) 4vw;
+  background: #fff;
+  color: var(--foreground);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.villa-final-booking .label {
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  letter-spacing: 0.2em;
+}
+.villa-final-booking .giant {
+  margin: clamp(1.75rem, 5svh, 4rem) 0;
+  font-size: min(17vw, 20rem);
+}
+.villa-final-offer {
+  font: 400 clamp(1.65rem, 3.2vw, 3.5rem)/1.12 var(--font-display);
+  text-wrap: balance;
+}
+.villa-final-comparison {
+  margin-top: 0.7rem;
+  color: var(--muted-foreground);
+  font-size: clamp(0.875rem, 1.15vw, 1.05rem);
+  line-height: 1.5;
+}
+.villa-final-link {
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: clamp(1.75rem, 4svh, 3rem);
+  padding: 1rem 1.75rem;
+  border-radius: 999px;
+  color: white;
+  background: #253034;
+  font: 500 1rem/1.35 var(--font-sans);
+}
+.villa-final-link span { font-size: 1.35rem; line-height: 1; }
+.villa-final-link:hover { background: var(--primary); }
+.villa-final-link:focus-visible { outline: 2px solid #253034; outline-offset: 4px; }
 
 .villa-floral-interlude {
   --villa-flower-x: 89%;
@@ -900,6 +1019,41 @@ body footer { padding-bottom: calc(var(--corner-bottom) + 4rem); }
   font-size: clamp(0.76rem, 1.25vw, 0.94rem);
 }
 
+[data-home-preview] .villa-reviews-stage {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "first second" "heading heading" "third fourth";
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: clamp(1rem, 6vw, 5rem);
+}
+.villa-review-summary {
+  grid-area: heading;
+  text-align: center;
+}
+.villa-review-summary .villa-reviews-heading {
+  margin-inline: auto;
+  font-size: clamp(3rem, min(8.3vw, 14svh), 8rem);
+}
+.villa-review-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+}
+.villa-review-ratings strong { font-weight: 600; }
+[data-home-preview] .villa-review-list figure {
+  width: min(100%, 25rem);
+  justify-self: end;
+  text-align: left;
+}
+[data-home-preview] .villa-review-list figure:nth-child(even) {
+  justify-self: start;
+  text-align: right;
+}
+.villa-review-list figure:nth-child(4) { grid-area: fourth; align-self: start; }
+
 .villa-visit {
   display: grid;
   gap: clamp(2rem, 5vw, 6rem);
@@ -1251,7 +1405,7 @@ html:has(.villa-photo-dialog[open]) { overflow: hidden; }
       animation-range: contain 34% contain 50%;
     }
 
-    .villa-review-list figure:nth-child(3) {
+    .villa-review-list figure:nth-child(n+3) {
       animation-range: contain 56% contain 73%;
     }
   }
@@ -1449,7 +1603,31 @@ html:has(.villa-photo-dialog[open]) { overflow: hidden; }
   }
   #reviews[data-pin] figure:nth-child(1) { --visible: var(--review-1, 0); }
   #reviews[data-pin] figure:nth-child(2) { --visible: var(--review-2, 0); }
-  #reviews[data-pin] figure:nth-child(3) { --visible: var(--review-3, 0); }
+  #reviews[data-pin] figure:nth-child(n+3) { --visible: var(--review-3, 0); }
+}
+
+@media (max-width: 23rem) {
+  [data-home-preview] .villa-reviews-stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "first" "second" "third" "fourth";
+  }
+  [data-home-preview] .villa-review-list figure:nth-child(n) { text-align: center; }
+  .villa-review-ratings { column-gap: 0.75rem; }
+}
+
+/* Let the reviews scroll normally when the full set won't fit under the header. */
+@media (max-height: 47rem), (max-width: 23rem) {
+  [data-home-preview] #top > #reviews { height: auto; --hold: 0px; }
+  [data-home-preview] #top > #reviews .villa-reviews-stage {
+    position: relative;
+    height: auto;
+    padding-block: 4.5rem;
+  }
+  [data-home-preview] #top > #reviews :is(figure, .villa-reviews-heading) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes villa-review-in {

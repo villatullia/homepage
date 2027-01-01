@@ -14,8 +14,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Eine Ferienvilla nahe Sirmione, Desenzano, Moniga und Lonato."
     ],
     [
-      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a pool shared with the residence, and explore the surrounding towns by car.",
-      "Villa Tullia liegt in Padenghe sul Garda am Südwestufer des Gardasees. Genießen Sie eine Villa mit vier Schlafzimmern für bis zu acht Gäste, Seeblick, privatem Garten und einem Gemeinschaftspool der Wohnanlage. Die umliegenden Orte lassen sich mit dem Auto erkunden."
+      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a swimming pool, and explore the surrounding towns by car.",
+      "Villa Tullia liegt in Padenghe sul Garda am Südwestufer des Gardasees. Genießen Sie eine Villa mit vier Schlafzimmern für bis zu acht Gäste, Seeblick, privatem Garten und einem Pool. Die umliegenden Orte lassen sich mit dem Auto erkunden."
     ],
     [
       "Sirmione: a day on the peninsula",
@@ -66,8 +66,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Villa in Padenghe nahe Sirmione &amp; Desenzano | Villa Tullia"
     ],
     [
-      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and shared pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
-      "Villa Tullia in Padenghe sul Garda: 4 Schlafzimmer, 8 Gäste, Seeblick und Gemeinschaftspool. Entdecken Sie Sirmione, Desenzano, Moniga und Lonato."
+      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and a swimming pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
+      "Villa Tullia in Padenghe sul Garda: 4 Schlafzimmer, 8 Gäste, Seeblick und Pool. Entdecken Sie Sirmione, Desenzano, Moniga und Lonato."
     ]
   ],
   "it": [
@@ -84,8 +84,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Una villa vacanze vicino a Sirmione, Desenzano, Moniga e Lonato."
     ],
     [
-      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a pool shared with the residence, and explore the surrounding towns by car.",
-      "Villa Tullia si trova a Padenghe sul Garda, sulla sponda sud-occidentale del Lago di Garda. Una villa con quattro camere per un massimo di otto ospiti, vista lago, giardino privato e piscina condivisa con il residence: una base per esplorare in auto i paesi vicini."
+      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a swimming pool, and explore the surrounding towns by car.",
+      "Villa Tullia si trova a Padenghe sul Garda, sulla sponda sud-occidentale del Lago di Garda. Una villa con quattro camere per un massimo di otto ospiti, vista lago, giardino privato e piscina: una base per esplorare in auto i paesi vicini."
     ],
     [
       "Sirmione: a day on the peninsula",
@@ -136,8 +136,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Villa a Padenghe vicino a Sirmione e Desenzano | Villa Tullia"
     ],
     [
-      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and shared pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
-      "Villa Tullia a Padenghe sul Garda: 4 camere, 8 ospiti, vista lago e piscina condivisa. Scopri le vicine Sirmione, Desenzano, Moniga e Lonato."
+      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and a swimming pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
+      "Villa Tullia a Padenghe sul Garda: 4 camere, 8 ospiti, vista lago e piscina. Scopri le vicine Sirmione, Desenzano, Moniga e Lonato."
     ]
   ],
   "nl": [
@@ -154,8 +154,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Een vakantievilla bij Sirmione, Desenzano, Moniga en Lonato."
     ],
     [
-      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a pool shared with the residence, and explore the surrounding towns by car.",
-      "Villa Tullia ligt in Padenghe sul Garda aan de zuidwestelijke oever van het Gardameer. Verblijf samen in een villa met vier slaapkamers voor maximaal acht gasten, uitzicht op het meer, een privétuin en een zwembad dat u deelt met het residentiecomplex. Verken de omliggende plaatsen met de auto."
+      "Villa Tullia is in Padenghe sul Garda, on the southwestern shore of Lake Garda. Stay together in a four-bedroom villa for up to eight guests, with lake views, a private garden and a swimming pool, and explore the surrounding towns by car.",
+      "Villa Tullia ligt in Padenghe sul Garda aan de zuidwestelijke oever van het Gardameer. Verblijf samen in een villa met vier slaapkamers voor maximaal acht gasten, uitzicht op het meer, een privétuin en een zwembad. Verken de omliggende plaatsen met de auto."
     ],
     [
       "Sirmione: a day on the peninsula",
@@ -206,8 +206,8 @@ export const nearbyTranslations: Record<'de' | 'it' | 'nl', Array<[string, strin
       "Villa in Padenghe bij Sirmione &amp; Desenzano | Villa Tullia"
     ],
     [
-      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and shared pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
-      "Villa Tullia in Padenghe sul Garda: 4 slaapkamers, 8 gasten, meerzicht en gedeeld zwembad. Ontdek Sirmione, Desenzano, Moniga en Lonato."
+      "Villa Tullia in Padenghe sul Garda: 4 bedrooms, 8 guests, lake views and a swimming pool. Explore nearby Sirmione, Desenzano, Moniga and Lonato.",
+      "Villa Tullia in Padenghe sul Garda: 4 slaapkamers, 8 gasten, meerzicht en zwembad. Ontdek Sirmione, Desenzano, Moniga en Lonato."
     ]
   ]
 };

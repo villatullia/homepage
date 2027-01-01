@@ -1,6 +1,8 @@
-import { t as jsxRuntime } from './jsx-runtime-ansv_aH_.js';
+import { t as jsxRuntime, u as reactRuntime } from './jsx-runtime-ansv_aH_.js';
 
 const { jsx, jsxs } = jsxRuntime();
+const { useEffect, useState } = reactRuntime();
+export const homePreview = document.documentElement.hasAttribute('data-home-preview');
 const facts = ['Up to 8 guests', '4 bedrooms', 'Lake views', 'Private garden', 'Swimming pool'];
 const factOrbit = [[-0.53, -0.75], [0.53, -0.75], [0.94, 0.13], [0, 0.83], [-0.94, 0.13]];
 const amenities = [
@@ -69,6 +71,7 @@ const reviews = [
   ['Beautiful view from the house.', 'Zsuzsanna', 'Booking.com'],
   ['Quiet, beautifully positioned, with a lovely pool…', 'Veronika', 'Booking.com'],
   ['The property was superb: beautifully laid out and exceptionally clean.', 'Lauren Janet W.', 'Vrbo'],
+  ...(homePreview ? [['Very clean and larger than expected, with a brilliant outdoor grill and everything needed in the kitchen.', 'Sarah', 'Booking.com']] : []),
 ];
 
 function photoPath(name) {
@@ -119,15 +122,50 @@ export function VillaRosette({ cover = false }) {
   });
 }
 
+function WeeklyPrice() {
+  const [price, setPrice] = useState(null);
+  useEffect(() => {
+    const request = new AbortController();
+    fetch('/api/availability', { cache: 'no-store', signal: request.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!Array.isArray(data?.directRates)) return;
+        // The calendar ignores soft partner closures for published direct rates.
+        const blocks = [
+          ...(data.authoritativePartnerBlockedRanges ?? data.partnerBlockedRanges ?? []),
+          ...(data.localBlockedRanges ?? []),
+        ];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const prices = data.directRates.filter(rate =>
+          rate.currency === 'EUR' && Number.isFinite(rate.weeklyPrice) && rate.weeklyPrice > 0 &&
+          new Date(rate.start + 'T00:00:00') >= today &&
+          !blocks.some(block => block.start < rate.end && block.end > rate.start)
+        ).map(rate => rate.weeklyPrice);
+        if (prices.length) setPrice(new Intl.NumberFormat('en-GB', {
+          style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2,
+        }).format(Math.min(...prices)));
+      })
+      .catch(() => { /* Keep the stay details if live prices are unavailable. */ });
+    return () => request.abort();
+  }, []);
+  return jsx('p', {
+    className: 'hero-weekly-price',
+    children: price ? 'From ' + price + ' per week' : 'Entire villa · Weekly stays',
+  });
+}
+
 export function HeroBooking() {
   return jsxs('div', {
     className: 'hero-booking',
     children: [
+      homePreview && jsx(WeeklyPrice, {}),
       jsx('a', {
         href: '/calendarw.html',
         className: 'hero-booking-link',
         children: 'Book direct',
       }),
+      homePreview && jsx(ReviewRatings, { hero: true }),
       jsx('p', {
         className: 'hero-booking-savings',
         children: 'Save up to €912.90 per week vs. booking-platform prices',
@@ -706,16 +744,64 @@ export function mountRoomsCarousel() {
   };
 }
 
+function jumpToReviews(event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById('reviews');
+  const stage = section.querySelector('.villa-reviews-stage');
+  event.preventDefault();
+  // Land after the last quote fades in, while the review layout is still pinned.
+  const offset = getComputedStyle(stage).position === 'sticky'
+    ? (section.offsetHeight - stage.offsetHeight) * 0.9 : 0;
+  section.focus({ preventScroll: true });
+  window.scrollTo({
+    top: window.scrollY + section.getBoundingClientRect().top + offset,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+}
+
+let bookingRatingRequest;
+function ReviewRatings({ hero = false }) {
+  const [booking, setBooking] = useState(null);
+  useEffect(() => {
+    bookingRatingRequest ??= fetch('/api/ratings')
+      .then(response => response.ok ? response.json() : null)
+      .then(data => data?.booking)
+      .catch(() => null);
+    bookingRatingRequest.then(setBooking);
+  }, []);
+
+  const score = Number.isFinite(booking?.score) ? booking.score.toFixed(1) : '9.0';
+  const count = !hero && booking?.reviews > 0 ? ' (' + booking.reviews + ')' : '';
+  // The villa's own Google listing is distinct from the Google Travel aggregate.
+  const google = [jsx('strong', { children: '4.9/5' }), ' Google'];
+  return jsxs(hero ? 'a' : 'p', {
+    className: 'villa-review-ratings',
+    href: hero ? '#reviews' : undefined,
+    onClick: hero ? jumpToReviews : undefined,
+    children: [
+      jsxs('span', { children: [jsx('strong', { children: score + '/10' }), ' Booking.com' + count] }),
+      hero ? jsxs('span', { children: google }) : jsxs('a', {
+        href: 'https://share.google/EXLEKz3B1z63DXeIu', target: '_blank', rel: 'noopener', children: google,
+      }),
+    ],
+  });
+}
+
 export function GuestReviews() {
+  const heading = jsx('h2', { id: 'villa-reviews-title', className: 'villa-reviews-heading', children: 'What guests remember' });
   return jsx('section', {
     id: 'reviews',
+    tabIndex: homePreview ? -1 : undefined,
     className: 'villa-guest-reviews',
     'aria-labelledby': 'villa-reviews-title',
     children: jsxs('div', {
       className: 'villa-reviews-stage',
       children: [
         jsx(VillaRosette, {}),
-        jsx('h2', { id: 'villa-reviews-title', className: 'villa-reviews-heading', children: 'What guests remember' }),
+        homePreview ? jsxs('div', {
+          className: 'villa-review-summary',
+          children: [heading, jsx(ReviewRatings, {})],
+        }) : heading,
         jsx('div', {
           className: 'villa-review-list',
           children: reviews.map(([quote, guest, platform]) => jsxs('figure', {
@@ -727,6 +813,26 @@ export function GuestReviews() {
         }),
       ],
     }),
+  });
+}
+
+export function FinalBooking() {
+  return jsxs('section', {
+    id: 'luxury',
+    className: 'villa-final-booking',
+    'aria-labelledby': 'villa-final-title',
+    children: [
+      jsx(VillaRosette, {}),
+      jsx('p', { className: 'label', children: 'Plan your week on Garda' }),
+      jsx('h2', { id: 'villa-final-title', className: 'giant spread', children: jsx(VillaName, {}) }),
+      jsx('p', { className: 'villa-final-offer', children: 'Book now and save more than 10% every week' }),
+      jsx('p', { className: 'villa-final-comparison', children: 'Compared with Booking.com or Airbnb.' }),
+      jsxs('a', {
+        className: 'villa-final-link',
+        href: '/calendarw.html',
+        children: ['Check availability', jsx('span', { 'aria-hidden': 'true', children: '→' })],
+      }),
+    ],
   });
 }
 

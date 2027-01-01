@@ -21,54 +21,86 @@
   <meta property="og:image" content="https://villatullia.it/imgs/Foto/veranda3.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="/chat-widget.css?v=20261023-invite">
   <link rel="stylesheet" href="/assets/booking.css">
 </head>
-<body>
+<body class="availability-page">
   <nav class="site-nav">
     <a class="logo" href="index.html">Villa <span aria-hidden="true"></span>Tullia</a>
     <div class="nav-actions"><nav class="language-switcher" aria-label="Language"><button class="language-current" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="languageOptions">EN<i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="language-options" id="languageOptions"><a href="/calendarw.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">·</span><a href="/de/verfuegbarkeit/" lang="de" hreflang="de">DE</a><span aria-hidden="true">·</span><a href="/it/disponibilita/" lang="it" hreflang="it">IT</a><span aria-hidden="true">·</span><a href="/nl/beschikbaarheid/" lang="nl" hreflang="nl">NL</a></div></nav><a class="nav-home" href="index.html" aria-label="Villa home"><i class="bi bi-arrow-left"></i>Villa home</a></div>
   </nav>
-  <div class="booking-layout">
-  <header class="hero">
-    <div class="eyebrow">Plan your escape</div>
-    <h1>Choose your week on Garda.</h1>
-    <p>Our season runs from May to October, with Saturday-to-Saturday stays.</p>
-    <div class="first-available"><i class="bi bi-calendar-heart"></i><span id="firstAvailable">Finding the first available week…</span></div>
-  </header>
-  <main class="booking-area">
-    <aside class="info-panel" id="bookingFlow">
-      <div class="flow-progress"><div class="flow-progress-main"><span id="flowCount" class="flow-count">Step 1 of 3</span><button id="flowBack" class="flow-progress-back" type="button" hidden><i class="bi bi-arrow-left" aria-hidden="true"></i><span id="flowBackLabel">Change month</span></button></div><span id="flowDots" class="flow-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></span></div>
-      <div class="flow-window"><div id="flowTrack" class="flow-track">
-        <section class="flow-slide"><div class="flow-kicker">Choose a month</div><h2>When would you like to stay?</h2><div id="monthChoices" class="month-choices"></div><p class="saving">Save €529.90–€912.90 per week.</p><div class="booking-assurances"><div class="booking-assurance booking-assurance-featured"><i class="bi bi-stars" aria-hidden="true"></i><p><strong>Everything is included.</strong> Your quoted price covers the entire villa, bed linen, bath towels, utilities, final cleaning and all applicable taxes. There are no mandatory extras.<span class="welcome-note">Book here directly and a welcome gift will be waiting for you on arrival.</span></p></div></div><button class="amenities-open" id="openAmenities" type="button">See all villa amenities <i class="bi bi-arrow-up-right"></i></button></section>
-        <section class="flow-slide"><div class="flow-kicker">Pick a week</div><h2>Choose a green week.</h2><p class="slide-copy">Each green option is a complete seven-night stay.</p><div class="picker-card" aria-label="Villa Tullia availability"><div class="picker-head"><div><strong id="monthTitle">Availability</strong><span>Choose an available week to enquire</span></div><div class="month-control"><button id="previousMonth" type="button" aria-label="Previous month"><i class="bi bi-arrow-left"></i></button><button id="nextMonth" type="button" aria-label="Next month"><i class="bi bi-arrow-right"></i></button></div></div><div id="weeks" class="weeks"></div></div></section>
-        <section class="flow-slide"><div class="flow-kicker">Your enquiry</div><h2>This is the week you chose.</h2><p class="slide-copy">Check the stay details below, then ask Villa Tullia to confirm availability.</p><div class="stay-summary" aria-live="polite"><div class="stay-summary-head"><span class="selection-label">Your selected week</span><div id="selectionDate" class="selection-date selection-empty"></div></div><div class="stay-summary-grid"><div class="stay-summary-item"><span>Length of stay</span><strong>7 nights</strong><small>Saturday to Saturday</small></div><div class="stay-summary-item"><span>Total price</span><strong id="selectionPrice" class="selection-price">—</strong><small>For the entire villa</small></div><div class="stay-summary-item"><span>Mandatory extras</span><strong>None</strong><small>No mandatory charges on arrival</small></div></div><p class="included-value"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>ALL INCLUSIVE</strong></span><button id="openAmenitiesFromEnquiry" class="included-amenities" type="button">See amenities <i class="bi bi-arrow-up-right"></i></button></p></div><div class="contact-primary"><h3>Ask about this week — no commitment</h3></div><div class="alternative-contacts-body"><form id="emailEnquiry" class="email-form">
-        <input id="emailWeek" type="hidden" value="General enquiry">
-        <input id="emailCheckIn" type="hidden" name="checkIn"><input id="emailCheckOut" type="hidden" name="checkOut">
-        <label for="guestName">Your name</label><input id="guestName" name="name" required autocomplete="name">
-        <label for="guestEmail">Email address</label><input id="guestEmail" type="email" name="email" required autocomplete="email">
-        <div class="website-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <input id="guestMessage" type="hidden" name="message" value="Hello, I am interested in staying at Villa Tullia.">
-        <div class="primary-action"><button class="email-button" type="submit"><i class="bi bi-envelope"></i> Ask about this week — no commitment</button><p class="cta-reassurance"><i class="bi bi-shield-check" aria-hidden="true"></i> Non-binding · No payment now</p></div>
-        <p class="privacy-copy">We use these details only to respond to your stay enquiry. See our <a href="privacy.html" target="_blank">privacy notice</a>.</p>
-        <p id="emailStatus" class="email-status" role="status" aria-live="polite"></p>
-      </form>
-        <div id="enquirySuccess" class="enquiry-success" hidden tabindex="-1" role="status" aria-live="polite"><span class="enquiry-success-icon"><i class="bi bi-check-lg"></i></span><strong>Enquiry sent successfully</strong><p>Your request is safely recorded. We will reply to you personally by email.</p><span class="enquiry-reference">Reference: <span id="enquiryReference"></span></span></div><div class="contact-divider"><span>or</span></div><div class="contact-options"><button class="enquiry-chat-button" type="button" data-villa-chat-open><i class="bi bi-chat-heart"></i> Chat with Alex</button><button id="inquireButton" class="inquire" type="button"><i class="bi bi-whatsapp"></i> Contact us on WhatsApp</button></div></div>
+  <main class="booking-layout">
+    <div class="booking-photo" aria-hidden="true"></div>
+    <div class="booking-area" id="bookingFlow">
+      <div class="flow-progress">
+        <span id="flowCount" class="flow-count">Step 1 of 3</span>
+        <span id="flowDots" class="flow-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></span>
+        <button id="flowBack" class="flow-progress-back" type="button" hidden><span aria-hidden="true">←</span> <span id="flowBackLabel">Change month</span></button>
+      </div>
+      <div class="flow-window" id="flowTrack">
+        <section class="flow-slide">
+          <h1 tabindex="-1">Choose your week on Garda.</h1>
+          <p class="slide-copy">May to October · Saturday to Saturday</p>
+          <div class="season-row"><h2>Choose a month</h2><select id="seasonYear" aria-label="Change year" hidden></select></div>
+          <div id="monthChoices" class="month-choices" aria-live="polite"><p>Checking live calendar…</p></div>
+          <p class="saving">Save €529.90–€912.90 per week.</p>
+          <button class="amenities-open" id="openAmenities" type="button">See all villa amenities <span aria-hidden="true">↗</span></button>
         </section>
-      </div></div>
-    </aside>
+        <section class="flow-slide" hidden>
+          <div class="picker-head">
+            <h1 id="monthTitle" tabindex="-1">Availability</h1>
+            <div class="month-control">
+              <button id="previousMonth" type="button" aria-label="Previous month">←</button>
+              <button id="nextMonth" type="button" aria-label="Next month">→</button>
+            </div>
+          </div>
+          <p class="slide-copy">7 nights · Saturday to Saturday</p>
+          <div id="weeks" class="weeks" aria-label="Villa Tullia availability"></div>
+        </section>
+        <section class="flow-slide" hidden>
+          <div class="contact-primary"><h1 tabindex="-1">Your enquiry</h1></div>
+          <div class="stay-summary" aria-live="polite" aria-label="This is the week you chose.">
+            <div><strong id="selectionDate" class="selection-date selection-empty"></strong><small>7 nights · Saturday to Saturday</small></div>
+            <div><strong id="selectionPrice" class="selection-price">—</strong><small>For the entire villa</small></div>
+          </div>
+          <div class="included-value">
+            <span title="No mandatory charges on arrival">✓ ALL INCLUSIVE</span>
+            <button id="openAmenitiesFromEnquiry" class="included-amenities" type="button">See amenities <span aria-hidden="true">↗</span></button>
+          </div>
+          <form id="emailEnquiry" class="email-form">
+            <input id="emailWeek" type="hidden" value="General enquiry">
+            <input id="emailCheckIn" type="hidden" name="checkIn"><input id="emailCheckOut" type="hidden" name="checkOut">
+            <div class="fields">
+              <label for="guestName">Your name<input id="guestName" name="name" required autocomplete="name"></label>
+              <label for="guestEmail">Email address<input id="guestEmail" type="email" name="email" required autocomplete="email"></label>
+            </div>
+            <div class="website-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <input id="guestMessage" type="hidden" name="message" value="Hello, I am interested in staying at Villa Tullia.">
+            <button class="email-button" type="submit" title="Ask about this week — no commitment">Send enquiry <span aria-hidden="true">→</span></button>
+            <p class="cta-reassurance">Non-binding · No payment now</p>
+            <p class="privacy-copy"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+            <p id="emailStatus" class="email-status" role="status" aria-live="polite"></p>
+          </form>
+          <div id="enquirySuccess" class="enquiry-success" hidden tabindex="-1" role="status" aria-live="polite"><span class="enquiry-success-icon"><i class="bi bi-check-lg"></i></span><strong>Enquiry sent successfully</strong><p>Your request is safely recorded. We will reply to you personally by email.</p><span class="enquiry-reference">Reference: <span id="enquiryReference"></span></span></div>
+        </section>
+      </div>
+    </div>
   </main>
-  </div>
-  <dialog class="amenities-dialog" id="amenitiesDialog" aria-labelledby="amenitiesDialogTitle"><div class="amenities-dialog-header"><div><div class="amenities-dialog-kicker">Everything you need</div><h2 id="amenitiesDialogTitle">All amenities</h2></div><button class="amenities-close" type="button" aria-label="Close amenities"><i class="bi bi-x-lg"></i></button></div><ul class="all-amenities-list"><li><i class="bi bi-cup-hot"></i>Kitchen</li><li><i class="bi bi-droplet"></i>Bidet</li><li><i class="bi bi-water"></i>Washing machine</li><li><i class="bi bi-badge-wc"></i>Toilet</li><li><i class="bi bi-house-heart"></i>Sofa</li><li><i class="bi bi-fire"></i>Fireplace</li><li><i class="bi bi-droplet-half"></i>Bath or shower</li><li><i class="bi bi-grid-3x3-gap"></i>Hardwood or parquet floors</li><li><i class="bi bi-plug"></i>Socket near the bed</li><li><i class="bi bi-grid"></i>Tile/marble floor</li><li><i class="bi bi-laptop"></i>Desk</li><li><i class="bi bi-person-arms-up"></i>Children's high chair</li><li><i class="bi bi-lamp"></i>Seating area</li><li><i class="bi bi-door-open"></i>Private entrance</li><li><i class="bi bi-tv"></i>TV</li><li><i class="bi bi-snow2"></i>Refrigerator</li><li><i class="bi bi-thermometer-high"></i>Ironing facilities</li><li><i class="bi bi-cup-hot"></i>Tea/Coffee maker</li><li><i class="bi bi-triangle"></i>Iron</li><li><i class="bi bi-box"></i>Microwave</li><li><i class="bi bi-thermometer-sun"></i>Heating</li><li><i class="bi bi-wind"></i>Hairdryer</li><li><i class="bi bi-egg-fried"></i>Kitchenware</li><li><i class="bi bi-cup-straw"></i>Kitchenette</li><li><i class="bi bi-arrows-expand"></i>Extra long beds (&gt; 80 inches)</li><li><i class="bi bi-stack"></i>Towels and bed sheets</li><li><i class="bi bi-cup"></i>Electric kettle</li><li><i class="bi bi-tree"></i>Outdoor furniture</li><li><i class="bi bi-sun"></i>Outdoor dining area</li><li><i class="bi bi-door-closed"></i>Wardrobe or closet</li><li><i class="bi bi-box2"></i>Oven</li><li><i class="bi bi-fire"></i>Stovetop</li><li><i class="bi bi-bread-slice"></i>Toaster</li><li><i class="bi bi-people"></i>Dining area</li><li><i class="bi bi-layout-text-window"></i>Dining table</li><li><i class="bi bi-ladder"></i>Upper floors accessible by stairs only</li><li><i class="bi bi-house"></i>Detached</li><li><i class="bi bi-person-standing-dress"></i>Clothes rack</li><li><i class="bi bi-wind"></i>Drying rack for clothing</li><li><i class="bi bi-paperclip"></i>Toilet paper</li><li><i class="bi bi-moon-stars"></i>Sofa bed</li><li><i class="bi bi-shield-check"></i>Carbon monoxide detector</li></ul></dialog>
-  <footer class="site-footer"><span>© 2026 Villa Tullia · Padenghe sul Garda</span><span class="footer-links"><a href="index.html">Villa home</a><a href="https://wa.me/393466733267" target="_blank" rel="noopener">WhatsApp</a></span></footer>
+  <dialog class="amenities-dialog" id="amenitiesDialog" aria-labelledby="amenitiesDialogTitle"><div class="amenities-dialog-header"><div><div class="amenities-dialog-kicker">Everything you need</div><h2 id="amenitiesDialogTitle">All amenities</h2></div><button class="amenities-close" type="button" aria-label="Close amenities"><i class="bi bi-x-lg"></i></button></div><div class="booking-assurances"><div class="booking-assurance booking-assurance-featured"><i class="bi bi-stars" aria-hidden="true"></i><p><strong>Everything is included.</strong> Your quoted price covers the entire villa, bed linen, bath towels, utilities, final cleaning and all applicable taxes. There are no mandatory extras.<span class="welcome-note">Book here directly and a welcome gift will be waiting for you on arrival.</span></p></div></div><ul class="all-amenities-list"><li><i class="bi bi-cup-hot"></i>Kitchen</li><li><i class="bi bi-droplet"></i>Bidet</li><li><i class="bi bi-water"></i>Washing machine</li><li><i class="bi bi-badge-wc"></i>Toilet</li><li><i class="bi bi-house-heart"></i>Sofa</li><li><i class="bi bi-fire"></i>Fireplace</li><li><i class="bi bi-droplet-half"></i>Bath or shower</li><li><i class="bi bi-grid-3x3-gap"></i>Hardwood or parquet floors</li><li><i class="bi bi-plug"></i>Socket near the bed</li><li><i class="bi bi-grid"></i>Tile/marble floor</li><li><i class="bi bi-laptop"></i>Desk</li><li><i class="bi bi-person-arms-up"></i>Children's high chair</li><li><i class="bi bi-lamp"></i>Seating area</li><li><i class="bi bi-door-open"></i>Private entrance</li><li><i class="bi bi-tv"></i>TV</li><li><i class="bi bi-snow2"></i>Refrigerator</li><li><i class="bi bi-thermometer-high"></i>Ironing facilities</li><li><i class="bi bi-cup-hot"></i>Tea/Coffee maker</li><li><i class="bi bi-triangle"></i>Iron</li><li><i class="bi bi-box"></i>Microwave</li><li><i class="bi bi-thermometer-sun"></i>Heating</li><li><i class="bi bi-wind"></i>Hairdryer</li><li><i class="bi bi-egg-fried"></i>Kitchenware</li><li><i class="bi bi-cup-straw"></i>Kitchenette</li><li><i class="bi bi-arrows-expand"></i>Extra long beds (&gt; 80 inches)</li><li><i class="bi bi-stack"></i>Towels and bed sheets</li><li><i class="bi bi-cup"></i>Electric kettle</li><li><i class="bi bi-tree"></i>Outdoor furniture</li><li><i class="bi bi-sun"></i>Outdoor dining area</li><li><i class="bi bi-door-closed"></i>Wardrobe or closet</li><li><i class="bi bi-box2"></i>Oven</li><li><i class="bi bi-fire"></i>Stovetop</li><li><i class="bi bi-bread-slice"></i>Toaster</li><li><i class="bi bi-people"></i>Dining area</li><li><i class="bi bi-layout-text-window"></i>Dining table</li><li><i class="bi bi-ladder"></i>Upper floors accessible by stairs only</li><li><i class="bi bi-house"></i>Detached</li><li><i class="bi bi-person-standing-dress"></i>Clothes rack</li><li><i class="bi bi-wind"></i>Drying rack for clothing</li><li><i class="bi bi-paperclip"></i>Toilet paper</li><li><i class="bi bi-moon-stars"></i>Sofa bed</li><li><i class="bi bi-shield-check"></i>Carbon monoxide detector</li></ul></dialog>
+  <footer class="site-footer">
+    <div class="contact-options">
+      <a id="inquireButton" href="https://wa.me/393466733267" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </div>
+  </footer>
   <script>window.CRO_CONFIG={siteId:'villa-tullia',debug:location.hostname==='localhost'||location.hostname==='127.0.0.1'};</script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       cro.track('availability_page_view');
+      const settings = document.querySelector('.villa-consent-settings');
+      if (settings) document.querySelector('.site-footer').prepend(settings);
       if (document.referrer) {
         const source = new URL(document.referrer);
         if (source.origin === location.origin && source.pathname === '/index2.html') {
-          document.querySelectorAll('.logo, .nav-home, .footer-links a:first-child').forEach(link => { link.href = '/index2.html'; });
+          document.querySelectorAll('.logo, .nav-home').forEach(link => { link.href = '/index2.html'; });
         }
       }
       const languageSwitcher = document.querySelector('.language-switcher');
@@ -139,17 +171,16 @@
       const selectionDate = document.getElementById('selectionDate');
       const selectionPrice = document.getElementById('selectionPrice');
       const inquireButton = document.getElementById('inquireButton');
+      const whatsappUrl = inquireButton.href;
       const flowTrack = document.getElementById('flowTrack');
-      const flowWindow = document.querySelector('.flow-window');
+      const seasonYear = document.getElementById('seasonYear');
       const flowCount = document.getElementById('flowCount');
       const flowDots = [...document.querySelectorAll('#flowDots i')];
       const monthChoices = document.getElementById('monthChoices');
-      const bookingFlow = document.getElementById('bookingFlow');
       const flowBack = document.getElementById('flowBack');
       const flowBackLabel = document.getElementById('flowBackLabel');
       const previousButton = document.getElementById('previousMonth');
       const nextButton = document.getElementById('nextMonth');
-      const firstAvailable = document.getElementById('firstAvailable');
       const emailWeek = document.getElementById('emailWeek');
       const emailCheckIn = document.getElementById('emailCheckIn');
       const emailCheckOut = document.getElementById('emailCheckOut');
@@ -164,18 +195,16 @@
       let activeFlowStep = 0;
 
       const monthOffset = (amount) => new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + amount, 1);
-      const scrollToFlow = () => {
-        bookingFlow.scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start' });
-      };
-      const fitFlow = () => window.requestAnimationFrame(() => {
-        flowWindow.style.height = `${flowTrack.children[activeFlowStep].offsetHeight}px`;
-      });
-      const setFlowStep = (step, shouldScroll = false) => {
+      const setFlowStep = (step, focusHeading = false) => {
         if (step === 2 && !selectedWeek) step = 1;
         activeFlowStep = step;
-        [...flowTrack.children].forEach((slide, index) => { slide.inert = index !== step; });
-        document.body.classList.toggle('is-enquiry-step', step === 2);
-        flowTrack.style.transform = `translateX(-${step * 100}%)`;
+        [...flowTrack.children].forEach((slide, index) => { slide.hidden = index !== step; });
+        document.body.dataset.step = step + 1;
+        inquireButton.href = whatsappUrl;
+        if (step === 2) {
+          const message = `Hello! I am interested in Villa Tullia from ${formatDate(selectedWeek.start)} to ${formatDate(selectedWeek.end)}.`;
+          inquireButton.href += '?text=' + encodeURIComponent(message);
+        }
         flowCount.textContent = `Step ${step + 1} of 3`;
         const backLabels = ['', 'Change month', 'Change week'];
         flowBack.hidden = step === 0;
@@ -185,14 +214,12 @@
           dot.classList.toggle('is-active', index === step);
           dot.classList.toggle('is-done', index < step);
         });
-        fitFlow();
-        if (shouldScroll) scrollToFlow();
+        if (focusHeading) flowTrack.children[step].querySelector('h1').focus({ preventScroll:true });
       };
       const setSelectedWeek = (week) => {
         selectedWeek = week;
-        selectionDate.textContent = `${formatDate(week.start)} – ${formatDate(week.end)}`;
+        selectionDate.textContent = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short', year:'numeric' }).formatRange(week.start, week.end);
         selectionPrice.textContent = week.price ? formatPrice(week.price) : 'Confirmed personally';
-        window.VillaChat?.setContext({ selectedWeek:selectionDate.textContent, price:selectionPrice.textContent });
         emailWeek.value = selectionDate.textContent;
         emailCheckIn.value = toIsoDate(week.start);
         emailCheckOut.value = toIsoDate(week.end);
@@ -212,15 +239,20 @@
           const key = `${month.getFullYear()}-${month.getMonth()}`;
           if (!months.has(key)) months.set(key, month);
         });
+        const years = [...new Set([...months.values()].map(month => month.getFullYear()))];
+        if (!years.includes(selectedYear)) selectedYear = years[0];
+        seasonYear.replaceChildren(...years.map(year => new Option(year, year, false, year === selectedYear)));
+        seasonYear.hidden = !years.length;
+        seasonYear.disabled = years.length === 1;
         monthChoices.innerHTML = months.size ? '' : '<p>No open weeks are currently listed.</p>';
-        [...months.values()].forEach((month) => {
+        [...months.values()].filter(month => month.getFullYear() === selectedYear).forEach((month) => {
           const monthWeeks = inventory.filter((week) => week.start.getFullYear() === month.getFullYear() && week.start.getMonth() === month.getMonth());
           const openCount = monthWeeks.filter((week) => week.status === 'available' && week.start >= today).length;
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = `month-choice${month.getTime() === visibleMonth.getTime() ? ' is-current' : ''}`;
+          button.className = 'month-choice';
           button.disabled = openCount === 0;
-          button.innerHTML = `<strong>${formatDate(month, { month:'short', year:'numeric' })}</strong><small>${openCount ? `${openCount} open ${openCount === 1 ? 'week' : 'weeks'}` : 'No open weeks'}</small>`;
+          button.innerHTML = `<strong>${formatDate(month, { month:'long' })}</strong><small>${openCount ? `${openCount} open ${openCount === 1 ? 'week' : 'weeks'}` : 'No open weeks'}</small>`;
           button.addEventListener('click', () => {
             selectedYear = month.getFullYear();
             visibleMonth = month;
@@ -234,15 +266,17 @@
           monthChoices.appendChild(button);
         });
       };
+      seasonYear.addEventListener('change', () => {
+        selectedYear = Number(seasonYear.value);
+        renderMonthChoices();
+      });
       const renderWeeks = () => {
-        const earliestOpenWeek = inventory.find((week) => week.status === 'available' && week.start >= today);
-        firstAvailable.textContent = earliestOpenWeek ? `First available week: ${formatDate(earliestOpenWeek.start)}.` : 'No open weeks are currently listed.';
         monthTitle.textContent = formatDate(visibleMonth, { month:'long', year:'numeric' });
         previousButton.disabled = visibleMonth.getMonth() <= 4;
         nextButton.disabled = visibleMonth.getMonth() >= 9;
         renderMonthChoices();
         const thisMonth = inventory.filter((week) => week.start.getFullYear() === visibleMonth.getFullYear() && week.start.getMonth() === visibleMonth.getMonth());
-        if (!thisMonth.length) { weeksElement.innerHTML = '<p class="empty-month">There are no Saturday check-ins listed for this month.</p>'; fitFlow(); return; }
+        if (!thisMonth.length) { weeksElement.innerHTML = '<p class="empty-month">There are no Saturday check-ins listed for this month.</p>'; return; }
         weeksElement.innerHTML = '';
         thisMonth.forEach((week) => {
           const past = week.start < today;
@@ -253,27 +287,24 @@
           card.className = `week ${selectable ? 'available' : past ? 'past' : 'reserved'}${selectedWeek === week ? ' selected' : ''}`;
           const state = selectable ? 'Available' : past ? 'Past' : 'Unavailable';
           const saving = week.price && week.bookingComPrice ? week.bookingComPrice - week.price : null;
-          const priceText = week.price ? `<span class="week-price"><b>${formatPrice(week.price)} direct</b>${week.bookingComPrice ? `<s>${formatPrice(week.bookingComPrice)} Booking.com</s><em class="week-saving">Save ${formatPrice(saving)}</em>` : ''}</span>` : '';
-          card.innerHTML = `<div class="week-date"><b>${formatDate(week.start, { day:'numeric', month:'short' })}</b>Saturday</div><div class="week-info"><strong>${formatDate(week.start, { day:'numeric', month:'long' })} – ${formatDate(checkOut, { day:'numeric', month:'long' })}</strong><span>7 nights · Saturday to Saturday</span>${priceText}</div><span class="status ${selectable ? 'available' : past ? 'past' : 'reserved'}">${state}</span>`;
+          const dates = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short' }).formatRange(week.start, checkOut);
+          const comparison = saving > 0 ? `<small>Save ${formatPrice(saving)}</small>` : '';
+          const priceText = selectable && week.price ? `<b>${formatPrice(week.price)}</b>${comparison}` : state;
+          card.innerHTML = `<span class="week-info">${dates}</span><span class="week-price">${priceText}</span>${selectable ? '<span aria-hidden="true">→</span>' : ''}`;
           if (selectable) card.addEventListener('click', () => { cro.track('week_selected', { checkIn:toIsoDate(week.start), checkOut:toIsoDate(week.end) }); setSelectedWeek(week); });
           weeksElement.appendChild(card);
         });
-        fitFlow();
       };
       previousButton.addEventListener('click', () => { visibleMonth = monthOffset(-1); renderWeeks(); setFlowStep(1); });
       nextButton.addEventListener('click', () => { visibleMonth = monthOffset(1); renderWeeks(); setFlowStep(1); });
       flowBack.addEventListener('click', () => setFlowStep(Math.max(0, activeFlowStep - 1), true));
 
       setFlowStep(0);
-      window.addEventListener('resize', fitFlow);
-      document.fonts.ready.then(fitFlow);
       inquireButton.addEventListener('click', () => {
-        if (!selectedWeek) return;
-        cro.track('whatsapp_clicked', { placement:'availability_contact_step' });
-        const message = `Hello! I am interested in Villa Tullia from ${formatDate(selectedWeek.start)} to ${formatDate(selectedWeek.end)}.`;
-        window.open(`https://wa.me/393466733267?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        const placement = activeFlowStep === 2 ? 'availability_contact_step' : 'availability_floating';
+        cro.track('whatsapp_clicked', { placement });
+        cro.track('contact_clicked', { method:'whatsapp', placement });
       });
-      document.getElementById('floatingWhatsapp')?.addEventListener('click', () => { cro.track('whatsapp_clicked', { placement:'availability_floating' }); cro.track('contact_clicked', { method:'whatsapp', placement:'availability_floating' }); });
       emailForm.addEventListener('input', () => cro.trackOnce('email_form_started', 'email_form_started'));
       emailForm.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -303,7 +334,7 @@
           cro.track('email_form_failed');
           emailStatus.className = 'email-status is-error';
           emailStatus.textContent = 'We could not send that enquiry. Please try again or use WhatsApp.';
-        } finally { submitButton.disabled = false; fitFlow(); }
+        } finally { submitButton.disabled = false; }
       });
       // The booking server merges partner calendars with active agreement holds and confirmed direct bookings.
       fetch('/api/availability', { cache:'no-store' })
@@ -323,7 +354,5 @@
         .catch(() => { renderWeeks(); });
     });
   </script>
-  <script>window.VILLA_CHAT_CONFIG={locale:(document.documentElement.lang||'en').slice(0,2),placement:'availability',getContext:()=>{const week=document.getElementById('selectionDate');const price=document.getElementById('selectionPrice');return week&&!week.classList.contains('selection-empty')?{selectedWeek:week.textContent,price:price?.textContent||''}:{};}};</script>
-  <script src="/chat-widget.js?v=20261023-invite"></script>
 </body>
 </html>

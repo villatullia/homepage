@@ -35,6 +35,12 @@ describe('public HTTP surface', () => {
 
     const home = await app.inject({ method: 'GET', url: '/' });
     expect(home.statusCode).toBe(200);
+    expect(home.body).toMatch(/href="#story"[^>]+aria-label="Scroll down"[\s\S]*id="story"[\s\S]*href="#villa-facts"[\s\S]*id="villa-facts"[\s\S]*id="house"/);
+    expect(home.body).toContain('<span>Swimming pool</span>');
+    expect(home.body).toContain('id="villa-rooms-track"');
+    expect(home.body).toContain('href="/calendarw.html"');
+    expect(home.body).toContain('href="/guide/things-to-do-padenghe-sul-garda/"');
+    expect(home.body).not.toContain('content="noindex"');
     expect(home.body).toContain('data-villa-chat-open');
     const preview = await app.inject({ method: 'GET', url: '/index2.html' });
     expect(preview.statusCode).toBe(200);
@@ -45,11 +51,16 @@ describe('public HTTP surface', () => {
     expect(preview.body).not.toContain('Up to eight in four bedrooms');
     const reload = await app.inject({ method: 'GET', url: '/index2.html/?mobile=1' });
     expect(reload.headers.location).toBe('/index2.html?mobile=1');
-    expect(home.body).not.toContain('id="villa-facts"');
-    for (const url of ['/styles.css', '/assets/guest-details.js', '/assets/photos/veranda3.webp',
-      '/assets/fonts/muse-regular.woff2', '/imgs/Foto/sunrise.jpg']) {
+    const legacyHome = await app.inject({ method: 'GET', url: '/index.html?from=calendar' });
+    expect(legacyHome.headers.location).toBe('/?from=calendar');
+    for (const url of ['/styles.css', '/assets/guest-details.js', '/assets/homepage.js', '/assets/fonts/muse-regular.woff2',
+      '/assets/photos/bathroom4.webp', '/assets/villa-tullia-flower.svg', '/guide/things-to-do-padenghe-sul-garda/']) {
       expect((await app.inject({ method: 'GET', url })).statusCode, url).toBe(200);
     }
+    const video = await app.inject({ method: 'GET', url: '/assets/video/villa-hero.mp4', headers: { range: 'bytes=0-63' } });
+    expect(video.statusCode).toBe(206);
+    expect(video.rawPayload.length).toBe(64);
+    expect((await app.inject({ method: 'GET', url: '/src/views/localized-home.html' })).statusCode).toBe(404);
     expect(home.body).toContain('/chat-widget.js?v=20261023-invite');
     expect((await app.inject({ method: 'GET', url: '/chat-widget.js' })).statusCode).toBe(200);
     expect((await app.inject({ method: 'GET', url: '/chat-widget.css' })).statusCode).toBe(200);
@@ -58,7 +69,7 @@ describe('public HTTP surface', () => {
     expect(german.statusCode).toBe(200);
     expect(german.body).toContain('<html lang="de"');
     expect(german.body).toContain('Villa in Padenghe nahe Sirmione');
-    expect(german.body).toContain('Eine Ferienvilla nahe Sirmione, Desenzano, Moniga und Lonato.');
+    expect(german.body.replace(/<\/?em>/g, '')).toContain('Eine Ferienvilla nahe Sirmione, Desenzano, Moniga und Lonato.');
     expect(german.body).toContain('"inLanguage":"de"');
     expect(german.body).toContain('"@type":"LocationFeatureSpecification"');
     expect(german.body).toContain('rel="canonical" href="https://villatullia.it/de/"');
@@ -80,7 +91,10 @@ describe('public HTTP surface', () => {
     expect(englishAvailability.body).toContain('openAmenitiesFromEnquiry');
     expect(englishAvailability.body).not.toContain('Recommended');
     expect(englishAvailability.body).not.toContain('No contact details required. Ask your question and receive Alex’s reply here.');
-    expect(englishAvailability.body).toContain('Chat with Alex');
+    expect(englishAvailability.body).not.toContain('data-villa-chat-open');
+    expect(englishAvailability.body).not.toContain('/chat-widget.js');
+    expect(englishAvailability.body).toContain('id="inquireButton" href="https://wa.me/393466733267"');
+    expect(englishAvailability.body).not.toContain('window.open(');
     const chatWidget = (await app.inject({ method: 'GET', url: '/chat-widget.js' })).body;
     expect(chatWidget).toContain('He usually replies in less than one minute.');
     expect(chatWidget).toContain('Thanks for your enquiry — I’ll be with you as soon as I can.');
@@ -95,7 +109,7 @@ describe('public HTTP surface', () => {
     expect(englishAvailability.body).toContain('contact-options');
     expect(englishAvailability.body).not.toContain('id="syncStatus"');
     expect(englishAvailability.body).not.toContain('Live calendar checked');
-    expect(englishAvailability.body).toContain("selectedWeek:week.textContent");
+    expect(englishAvailability.body).toContain("inquireButton.href += '?text=' + encodeURIComponent(message)");
     expect((await app.inject({ method: 'GET', url: '/imgs/Foto/alex-pellegrini.png' })).statusCode).toBe(200);
     expect(englishAvailability.body).not.toContain('We answer within 30 minutes.');
     expect(englishAvailability.body).not.toContain('end - oneDay');
@@ -104,7 +118,7 @@ describe('public HTTP surface', () => {
     const germanAvailability = await app.inject({ method: 'GET', url: '/de/verfuegbarkeit/' });
     expect(germanAvailability.body).toContain('Diese Woche unverbindlich anfragen');
     expect(germanAvailability.body).toContain('Für die gesamte Villa');
-    expect(germanAvailability.body).toContain('Mit Alex chatten');
+    expect(germanAvailability.body).toContain('https://wa.me/393466733267');
     expect(germanAvailability.body).toContain('contact-options');
     expect(germanAvailability.body).toContain('Sparen Sie 529,90–912,90 € pro Woche.');
     expect(germanAvailability.body).toContain("'Woche ändern'");
@@ -113,7 +127,7 @@ describe('public HTTP surface', () => {
     expect(italianAvailability.body).toContain('<html lang="it"');
     expect(italianAvailability.body).toContain('Scegli la tua settimana sul Garda.');
     expect(italianAvailability.body).toContain('Chiedi informazioni per questa settimana — senza impegno');
-    expect(italianAvailability.body).toContain('Chatta con Alex');
+    expect(italianAvailability.body).toContain('https://wa.me/393466733267');
     expect(italianAvailability.body).toContain("new Intl.DateTimeFormat('it-IT'");
     const dutchAvailability = await app.inject({ method: 'GET', url: '/nl/beschikbaarheid/' });
     expect(dutchAvailability.body).toContain('Vraag naar deze week — vrijblijvend');

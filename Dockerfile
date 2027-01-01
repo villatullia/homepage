@@ -20,8 +20,9 @@ COPY --chown=node:node templates ./templates
 COPY --chown=node:node src/views ./src/views
 COPY --chown=node:node assets ./assets
 COPY --chown=node:node index2.html styles.css ./
-COPY --chown=node:node index.html calendarw.html chat-test.html chat-widget.css chat-widget.js privacy.html robots.txt sitemap.xml favicon.svg CNAME testcam.html cro.js consent.js ./
+COPY --chown=node:node index.html homepage.css homepage-scenes.css homepage-motion.js homepage-scenes.js homepage-globe.js calendarw.html chat-test.html chat-widget.css chat-widget.js privacy.html robots.txt sitemap.xml favicon.svg CNAME testcam.html cro.js consent.js ./
 COPY --chown=node:node imgs ./imgs
+COPY --chown=node:node editorial ./editorial
 COPY --chown=node:node guide ./guide
 COPY --chown=node:node data/availability.json data/manual-blocks.json ./data/
 RUN mkdir -p /app/data/private /app/storage /app/backups && chown -R node:node /app/data /app/storage /app/backups

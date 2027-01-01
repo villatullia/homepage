@@ -64,8 +64,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     allowedPath(pathName) {
       const normalized = pathName.replace(/^[/\\]+/, '').replace(/\\/g, '/');
       return (
-        ['index.html', 'calendarw.html', 'booking-process-test.html', 'chat-test.html', 'chat-widget.css', 'chat-widget.js', 'privacy.html', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'testcam.html', 'CNAME', 'guide/things-to-do-padenghe-sul-garda/index.html'].includes(normalized) ||
-        normalized === 'index2.html' || normalized === 'styles.css' ||
+        ['index.html', 'index2.html', 'styles.css', 'homepage.css', 'homepage-scenes.css', 'homepage-motion.js', 'homepage-scenes.js', 'homepage-globe.js', 'calendarw.html', 'booking-process-test.html', 'chat-test.html', 'chat-widget.css', 'chat-widget.js', 'privacy.html', 'robots.txt', 'sitemap.xml', 'favicon.svg', 'testcam.html', 'CNAME', 'guide/things-to-do-padenghe-sul-garda/index.html'].includes(normalized) ||
+        ['editorial/index.html', 'editorial/style.css', 'editorial/site.js'].includes(normalized) ||
         normalized === 'assets/booking.css' ||
         /^assets\/(?:[\w-]+\.(?:js|svg)|fonts\/[\w-]+\.woff2|photos\/[\w-]+\.webp|video\/[\w-]+\.mp4)$/.test(normalized) ||
         normalized.startsWith('imgs/Foto/') ||
@@ -73,7 +73,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       );
     },
     setHeaders(response, filePath) {
-      if (filePath.endsWith('.html') || filePath.endsWith('styles.css') || filePath.endsWith('booking.css') || /[\\/]assets[\\/].+\.js$/.test(filePath)) response.header('Cache-Control', 'no-cache');
+      if (/\.(html|js|css)$/.test(filePath)) response.header('Cache-Control', 'no-cache');
       else response.header('Cache-Control', 'public, max-age=604800, immutable');
     },
   });
@@ -83,6 +83,12 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     const search = new URL(request.url, 'http://localhost').search;
     return reply.redirect('/index2.html' + search);
   });
+  app.get('/index.html', async (request, reply) => {
+    const search = new URL(request.url, 'http://localhost').search;
+    return reply.redirect('/' + search);
+  });
+  app.get('/editorial', async (_request, reply) => reply.redirect('/editorial/'));
+  app.get('/editorial/', async (_request, reply) => reply.sendFile('editorial/index.html'));
   app.get('/guide/things-to-do-padenghe-sul-garda', async (_request, reply) => reply.redirect('/guide/things-to-do-padenghe-sul-garda/'));
   app.get('/guide/things-to-do-padenghe-sul-garda/', async (_request, reply) => reply.sendFile('guide/things-to-do-padenghe-sul-garda/index.html'));
   const localizedRoute = (url: string, file: 'index.html' | 'calendarw.html' | 'privacy.html', locale: PublicLocale) => {
