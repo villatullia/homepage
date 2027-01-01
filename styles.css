@@ -1282,6 +1282,10 @@ html:has(.villa-photo-dialog[open]) { overflow: hidden; }
 
   #top > div:has(> .drift), #luxury { align-items: center; }
   #top > div:has(> .drift) .quote-big { text-wrap: balance; }
+  #top > .villa-floral-interlude:has(> .drift) { min-height: auto; }
+  #top > .villa-floral-interlude :is(.drift, .mask-in, .villa-rosette *) {
+    animation: none;
+  }
   [data-facts-motion] .villa-facts-list span { will-change: opacity; }
   .villa-facts-panel:not([data-facts-motion]) .villa-facts-list {
     grid-template-columns: 1fr 0 1.4fr 0 1fr;

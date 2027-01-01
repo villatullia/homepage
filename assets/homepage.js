@@ -116,7 +116,7 @@ function mountMobileScenes() {
       for (const section of document.querySelectorAll('#story, #dining, #wellness, #lake')) {
         add(section, section.firstElementChild, 'feature');
       }
-      for (const title of document.querySelectorAll('#top > div > .drift')) {
+      for (const title of document.querySelectorAll('#top > div:not(.villa-floral-interlude) > .drift')) {
         add(title.parentElement, title, 'title');
       }
       add(document.querySelector('#reviews'), document.querySelector('.villa-reviews-stage'), 'reviews');
